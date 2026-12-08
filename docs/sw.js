@@ -1,4 +1,4 @@
-const VERSION='kitora-shell-2.4-pdf-review';
+const VERSION='kitora-shell-2.5-data-columns';
 const MODEL_CACHE='kitora-models-2.0-642e07800294';
 const BASE=new URL('./',self.location);
 const SHELL=["./", "./index.html", "./style.css", "./expanded.css", "./app.js", "./catalog.js", "./engine.js", "./exports.js", "./utilities.js", "./icon.svg", "./icon-192.png", "./icon-512.png", "./manifest.webmanifest", "./huong-dan-ai.html", "./THIRD_PARTY_NOTICES.md", "./modules/background-editor.js", "./modules/background-engine.js", "./modules/background-math.js", "./modules/background-worker.js", "./modules/background.js", "./modules/data-business.js", "./modules/data-core.js", "./modules/data-documents.js", "./modules/data-qr.js", "./modules/data-tables.js", "./modules/data-transform.js", "./modules/dev-core.js", "./modules/dev-regex-worker.js", "./modules/document-common.js", "./modules/document-image.js", "./modules/document-pdf.js", "./modules/pdf-inline-review.js", "./modules/pdf-review.js", "./modules/documents.js", "./modules/media.js", "./modules/text-dev-calc.js", "./modules/background-editor.css"].map(p=>new URL(p,BASE).href);
