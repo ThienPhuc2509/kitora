@@ -1,30 +1,18 @@
 # Kitora
 
-Bộ công cụ web đa năng (tên mới dự kiến cho PhucKit).
+Ứng dụng công cụ trực tuyến, được chuyển từ bản xuất PhucKit 2.3. GitHub Pages phục vụ ứng dụng tĩnh trong thư mục `docs/`.
 
-## Trạng thái triển khai
+## Trạng thái
+**Đã sẵn sàng cấu hình Pages, nhưng vẫn cần đưa bộ website vào `docs/`.** Sau khi đẩy mã từ gói `Kitora-GitHub-Pages-Complete.zip`, workflow GitHub Actions này sẽ triển khai toàn bộ trang.
 
-**Đang chuẩn bị GitHub Pages.** Repository này hiện chỉ có cấu hình triển khai; **chưa có mã nguồn đầy đủ của PhucKit**, vì vậy chưa có website chức năng nào được xác nhận là chạy tại GitHub Pages. Website PhucKit hiện tại không bị ảnh hưởng.
+## Triển khai
+1. Tải, giải nén gói `Kitora-GitHub-Pages-Complete.zip` đã được cung cấp trong ChatGPT.
+2. Trên Windows có Git, chạy `TRIEN-KHAI-KITORA.cmd`; xác thực GitHub nếu Git yêu cầu. Hoặc clone repo với GitHub Desktop, sao chép toàn bộ thư mục `docs/` và workflow rồi Commit/Push.
+3. Mở **Settings → Pages → Build and deployment → GitHub Actions**.
+4. Xem workflow **Deploy Kitora to GitHub Pages** trong tab Actions.
+5. Mở https://thienphuc2509.github.io/kitora/ sau khi triển khai thành công.
 
-## Đưa nguồn PhucKit vào Kitora
+## Công cụ
+PDF/OCR tiếng Việt, Excel, ảnh, video/âm thanh, QR, và **Xóa nền AI** trong trình duyệt. Không có công cụ YouTube. Trọng số AI cần tải khi sử dụng; Python/PaddleOCR/Qwen chỉ chạy qua bản cài trên máy, không chạy trên GitHub Pages.
 
-1. Xuất toàn bộ source code hiện tại của PhucKit (bao gồm `package.json`, `package-lock.json`, `src/`, `public/`, và `index.html`).
-2. Đưa mã nguồn vào nhánh `main` của repository này, **sau khi rà soát và loại bỏ secret/token và dữ liệu người dân**.
-3. Thay tên/logo/metadata thành **Kitora**; giữ nguyên công cụ có thật, **không bổ sung lại YouTube**.
-4. Đảm bảo dự án build bằng Vite (`npm run build` xuất thư mục `dist/`). Nếu dùng công cụ build khác, cần sửa workflow.
-5. Đặt base path thành `/kitora/`. Kiểm tra thêm các đường dẫn hardcode, model OCR/AI, WebAssembly, service worker, PWA manifest và phạm vi cache.
-6. Trong **Settings → Pages → Build and deployment**, chọn **GitHub Actions**.
-7. Kiểm tra đường dẫn sau khi Actions chạy thành công: https://thienphuc2509.github.io/kitora/
-
-## Công cụ cần xác minh sau khi chuyển
-
-- PDF/OCR tiếng Việt và tải Word/Excel
-- Đối chiếu Excel, giữ số 0 đầu
-- Xóa nền AI (tải mô hình lần đầu, cọ chỉnh sửa và xuất PNG)
-- Chỉnh sửa ảnh, video/âm thanh trên trình duyệt
-- Dùng offline sau khi cache hoàn tất
-- Responsive trên điện thoại
-
-GitHub Pages chỉ phục vụ website tĩnh, không chạy trực tiếp dịch vụ Python/Node.js phía server.
-
-> Lưu ý: Các tên miền thương mại và nhãn hiệu Kitora cần kiểm tra độc lập trước khi quảng bá công khai.
+**Lưu ý:** Trước khi sử dụng thông tin nhạy cảm, hãy kiểm tra cài đặt bảo mật và các yêu cầu gửi dữ liệu qua mạng.
