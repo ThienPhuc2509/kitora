@@ -1,0 +1,68 @@
+{
+  "packVersion": "isnet-q8-512-ort-1.22.0-5039225b9a4a",
+  "model": {
+    "name": "ISNet general-use, dynamic int8 ONNX export",
+    "authors": "Xuebin Qin et al.; ONNX export distributed by rembg; quantized conversion by Ko033",
+    "repository": "https://huggingface.co/Ko033/isnet-general-use-onnx",
+    "revision": "5349b617911fd60c619b52f32e2b593517b78df3",
+    "url": "https://huggingface.co/Ko033/isnet-general-use-onnx/resolve/5349b617911fd60c619b52f32e2b593517b78df3/onnx/model_quantized.onnx",
+    "bytes": 45902969,
+    "sha256": "5039225b9a4ac3df55f185d24b7a92d640c86cc4747002d7f23351e394de03a6",
+    "architectureSource": "https://github.com/xuebinqin/DIS",
+    "upstreamExport": "https://github.com/danielgatis/rembg",
+    "license": "Apache-2.0",
+    "licenseFile": "LICENSE-ISNet-Apache-2.0.txt",
+    "transformations": "No model graph or weight changes. Original bytes split into <=16 MiB parts for static hosting. Model supports dynamic input dimensions; application uses 512x512 instead of author default 1024x1024 to limit browser memory."
+  },
+  "runtime": {
+    "name": "ONNX Runtime Web",
+    "version": "1.22.0",
+    "license": "MIT",
+    "url": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz",
+    "archiveSha256": "e293551f9d36d003e293d0f2937fee7b3dfdcef76d71d1449b55e2d4157c7aea",
+    "archiveIntegrity": "sha512-Ud/+EBo6mhuaQWt/OjaOk0iNWjXqJoeeMFr6xQEERZdIZH2OWpGzuujz7lfuOBjUa6TEE/sc4nb7Da5dNL34fg==",
+    "files": [
+      "ort.wasm.min.mjs",
+      "ort-wasm-simd-threaded.mjs",
+      "ort-wasm-simd-threaded.wasm"
+    ],
+    "licenseFile": "LICENSE-ONNX-Runtime-MIT.txt",
+    "thirdPartyNoticesFile": "ONNX-Runtime-ThirdPartyNotices.txt",
+    "noticeSource": "LICENSE and ThirdPartyNotices.txt distributed in official onnxruntime==1.22.0 Python wheel; browser package headers also declare MIT."
+  },
+  "nativeValidation": {
+    "runtime": "onnxruntime==1.22.0, CPUExecutionProvider, 2 threads",
+    "scope": "Actual inference on a public COCO sample image with two cats. Finite nonconstant mask verified at 512x512. This does not establish browser speed or segmentation accuracy on other images.",
+    "inputShape": [
+      1,
+      3,
+      512,
+      512
+    ],
+    "outputShape": [
+      1,
+      1,
+      512,
+      512
+    ]
+  },
+  "reproduce": "python scripts/prepare_background_assets.py",
+  "privateData": "The pack contains code/model weights only. Test photos and inference results are not included.",
+  "wasmValidation": {
+    "runtime": "onnxruntime-web==1.22.0, WASM, one thread, Node execution environment",
+    "scope": "Actual shipped WASM binary evaluated the public COCO sample at 512x512; finite nonconstant mask matched native ORT statistics. This is a runtime compatibility check, not a browser performance guarantee.",
+    "result": {
+      "wasm_infer_seconds": 3.1223180700000004,
+      "shape": [
+        1,
+        1,
+        512,
+        512
+      ],
+      "min": 1.7583370208740234e-06,
+      "max": 0.9999853372573853,
+      "foreground_fraction": 0.37645721435546875,
+      "nonfinite": 0
+    }
+  }
+}

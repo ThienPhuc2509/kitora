@@ -1,18 +1,26 @@
-# Kitora
+# Kitora · Bộ công cụ xử lý tài liệu và media
 
-Ứng dụng công cụ trực tuyến, được chuyển từ bản xuất PhucKit 2.3. GitHub Pages phục vụ ứng dụng tĩnh trong thư mục `docs/`.
+Website tĩnh triển khai từ bản xuất PhucKit 2.3, đổi thương hiệu Kitora, giữ các mô-đun xử lý trong trình duyệt (PDF/OCR/Excel/ảnh/media/xóa nền AI). Không có công cụ tải YouTube.
 
-## Trạng thái
-**Đã sẵn sàng cấu hình Pages, nhưng vẫn cần đưa bộ website vào `docs/`.** Sau khi đẩy mã từ gói `Kitora-GitHub-Pages-Complete.zip`, workflow GitHub Actions này sẽ triển khai toàn bộ trang.
+## GitHub Pages
 
-## Triển khai
-1. Tải, giải nén gói `Kitora-GitHub-Pages-Complete.zip` đã được cung cấp trong ChatGPT.
-2. Trên Windows có Git, chạy `TRIEN-KHAI-KITORA.cmd`; xác thực GitHub nếu Git yêu cầu. Hoặc clone repo với GitHub Desktop, sao chép toàn bộ thư mục `docs/` và workflow rồi Commit/Push.
-3. Mở **Settings → Pages → Build and deployment → GitHub Actions**.
-4. Xem workflow **Deploy Kitora to GitHub Pages** trong tab Actions.
-5. Mở https://thienphuc2509.github.io/kitora/ sau khi triển khai thành công.
+Mã website nằm trong `docs/` và được xuất bản bởi `.github/workflows/deploy.yml`. Không cần Node/Vite; toàn bộ assets đã được đóng gói.
 
-## Công cụ
-PDF/OCR tiếng Việt, Excel, ảnh, video/âm thanh, QR, và **Xóa nền AI** trong trình duyệt. Không có công cụ YouTube. Trọng số AI cần tải khi sử dụng; Python/PaddleOCR/Qwen chỉ chạy qua bản cài trên máy, không chạy trên GitHub Pages.
+**Bật Pages một lần:** Repository → Settings → Pages → Build and deployment → Source: **GitHub Actions**. Sau khi push, mở Actions → `Deploy Kitora to GitHub Pages` để xem tiến độ. Địa chỉ dự kiến là `https://thienphuc2509.github.io/kitora/`.
 
-**Lưu ý:** Trước khi sử dụng thông tin nhạy cảm, hãy kiểm tra cài đặt bảo mật và các yêu cầu gửi dữ liệu qua mạng.
+## Cập nhật từ Windows
+
+1. Cài **Git for Windows** từ https://git-scm.com/downloads/win (nếu chưa có).
+2. Giải nén `Kitora-GitHub-Pages.zip` ra thư mục trên máy.
+3. Chạy `TRIEN-KHAI-KITORA.cmd` trong thư mục đó. Lần đầu Git có thể yêu cầu đăng nhập GitHub trong trình duyệt. Script tạo bản sao tạm của repository, chép nội dung vào `docs/` và push lên `main`; không xóa repository khác.
+4. Vào Settings → Pages chọn GitHub Actions nếu chưa bật.
+
+Có thể dùng GitHub Desktop: clone repository `ThienPhuc2509/kitora`, sao chép `docs/` và `.github/workflows/deploy.yml` từ bộ ZIP vào thư mục clone, Commit và Push.
+
+## Chú ý
+
+- Chức năng web chạy hoàn toàn trên trình duyệt. Chế độ PaddleOCR/Qwen nâng cao yêu cầu cài thêm `companion/` trên máy và **không chạy qua GitHub Pages**.
+- Xóa nền AI tự tải model khi dùng; offline cần trình duyệt cho phép cache đủ tài nguyên.
+- Các file media lớn bị giới hạn bởi RAM thiết bị.
+- Công cụ xử lý thông tin nhạy cảm tại thiết bị, nhưng nên kiểm tra network requests và bảo mật trước khi sử dụng dữ liệu thật.
+- `docs/downloads/kitora-local.zip` là gói chạy máy tính tự chứa và có mã nguồn companion.

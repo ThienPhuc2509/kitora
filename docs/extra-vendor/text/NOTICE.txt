@@ -1,0 +1,6 @@
+Locally bundled browser dependencies:
+marked 18.4.0 — MIT — https://github.com/markedjs/marked
+DOMPurify 3.5.1 — Apache-2.0 OR MPL-2.0 — https://github.com/cure53/DOMPurify
+js-yaml 5.5.1 — MIT — https://github.com/nodeca/js-yaml
+vietnamese-conversion 2.0.0 — MIT, Copyright (c) Tran Nhat Duy — https://github.com/duydev/vietnamese-conversion
+Versions downloaded from the official npm registry. License texts and upstream attribution accompany this directory.

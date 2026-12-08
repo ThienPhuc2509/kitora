@@ -1,0 +1,103 @@
+.bg-editor { color: #25354b; font-size: 16px; }
+.bg-editor * { box-sizing: border-box; }
+.bg-editor .bg-intro { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin: 0 0 20px; }
+.bg-editor .bg-kicker { margin: 0 0 8px; color: #54739f; font-size: 12px; font-weight: 700; letter-spacing: 1px; }
+.bg-editor .bg-lead { margin: 0; max-width: 610px; color: #4f627b; font-size: 16px; line-height: 1.65; }
+.bg-editor .bg-local-badge { flex-shrink: 0; padding: 8px 11px; border: 1px solid #dbe8fa; border-radius: 8px; color: #2d609e; background: #f1f6ff; font-size: 12px; line-height: 1.4; }
+.bg-editor .bg-upload { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 19px 20px; margin-bottom: 12px; border: 1px dashed #adc5e9; border-radius: 13px; background: #f8fbff; transition: background .15s, border-color .15s; }
+.bg-editor .bg-upload strong { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 650; }
+.bg-editor .bg-upload span { display: block; font-size: 14px; line-height: 1.6; color: #687d98; }
+.bg-editor .bg-pick { position: relative; overflow: hidden; flex-shrink: 0; min-height: 44px; margin: 0; font-size: 14px; cursor: pointer; }
+.bg-editor .bg-pick input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.bg-editor .bg-pick:focus-within { outline: 3px solid #60a5fa; outline-offset: 3px; }
+.bg-editor .bg-file-info { margin: 9px 0 15px; color: #647791; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.bg-editor .bg-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 238px; gap: 18px; align-items: start; margin-top: 18px; }
+.bg-editor .bg-preview-panel { min-width: 0; overflow: hidden; border: 1px solid #e1e8f2; border-radius: 13px; background: #fff; }
+.bg-editor .bg-preview-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 12px 14px; border-bottom: 1px solid #e7edf5; }
+.bg-editor .bg-preview-top > strong { font-size: 14px; font-weight: 650; }
+.bg-editor .bg-segment { display: inline-flex; padding: 3px; border: 1px solid #e1e8f2; border-radius: 8px; background: #f4f7fb; }
+.bg-editor .bg-segment button { min-height: 36px; padding: 6px 10px; border-radius: 5px; color: #60738e; font-size: 14px; white-space: nowrap; }
+.bg-editor .bg-segment button[aria-pressed=true] { background: #fff; color: #215dcc; box-shadow: 0 1px 4px #29476717; }
+.bg-editor .bg-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 350px; overflow: hidden; padding: 16px; }
+.bg-editor .bg-checker { background-color: #fff; background-image: linear-gradient(45deg,#e9edf3 25%,transparent 25%),linear-gradient(-45deg,#e9edf3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e9edf3 75%),linear-gradient(-45deg,transparent 75%,#e9edf3 75%); background-size: 20px 20px; background-position: 0 0,0 10px,10px -10px,-10px 0; }
+.bg-editor .bg-stage canvas { display: block; max-width: 100%; max-height: 480px; width: auto; height: auto; margin: 0; box-shadow: 0 2px 16px #1a325313; }
+.bg-editor .bg-stage canvas[data-editing=true] { cursor: none; touch-action: none; }
+.bg-editor .bg-brush-cursor { position: absolute; border: 1.5px solid #172f55; border-radius: 50%; outline: 1px solid #fff; pointer-events: none; transform: translate(-50%,-50%); background: #dc3d4826; }
+.bg-editor .bg-brush-cursor.bg-cursor-restore { background: #1470eb26; }
+.bg-editor .bg-empty { width: 100%; max-width: 330px; padding: 25px 14px; text-align: center; background: #ffffffeb; border: 1px solid #e3eaf3; border-radius: 15px; }
+.bg-editor .bg-empty-art { display: block; position: relative; width: 72px; height: 72px; margin: 0 auto 18px; overflow: hidden; border: 1px solid #c8dafa; border-radius: 19px; background: linear-gradient(135deg,#e8f1ff,#f8fbff); transform: rotate(-5deg); }
+.bg-editor .bg-empty-art::before { content: ''; position: absolute; width: 22px; height: 22px; top: 12px; left: 24px; border-radius: 50%; background: #6494e9; }
+.bg-editor .bg-empty-art::after { content: ''; position: absolute; width: 49px; height: 36px; left: 11px; bottom: 0; border-radius: 23px 23px 0 0; background: #80a8ef; }
+.bg-editor .bg-empty strong { display: block; margin-bottom: 9px; font-size: 19px; letter-spacing: -.35px; }
+.bg-editor .bg-empty p { margin: 0; color: #73829a; font-size: 14px; line-height: 1.7; }
+.bg-editor .bg-canvas-help { margin: 0; padding: 12px 15px; border-top: 1px solid #e5ecf5; color: #667b96; font-size: 13px; line-height: 1.65; }
+.bg-editor .bg-controls { display: flex; flex-direction: column; gap: 13px; min-width: 0; }
+.bg-editor .bg-control-block { min-width: 0; margin: 0; padding: 15px; border: 1px solid #e0e8f3; border-radius: 11px; background: #fff; }
+.bg-editor .bg-control-block h3, .bg-editor .bg-control-block legend { margin: 0 0 12px; padding: 0; color: #3c5371; font-size: 14px; font-weight: 650; }
+.bg-editor fieldset.bg-control-block { padding-top: 10px; }
+.bg-editor fieldset.bg-control-block legend { margin-bottom: 0; padding: 0 4px; margin-left: -4px; }
+.bg-editor .button { min-height: 43px; justify-content: center; font-size: 14px; }
+.bg-editor .bg-run, .bg-editor .bg-cancel { width: 100%; }
+.bg-editor .bg-cancel { margin-top: 9px; }
+.bg-editor .bg-edit-modes { display: grid; grid-template-columns: .7fr .7fr 1.2fr; gap: 4px; margin-bottom: 17px; }
+.bg-editor .bg-edit-modes button { min-height: 40px; padding: 6px 4px; border: 1px solid #dce5f1; border-radius: 7px; font-size: 14px; white-space: nowrap; }
+.bg-editor .bg-edit-modes button[aria-pressed=true] { border-color: #b8d0f9; color: #215dcc; background: #edf4ff; font-weight: 650; }
+.bg-editor .bg-range-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 14px; color: #5a708c; }
+.bg-editor .bg-range-label output { font-size: 12px; color: #71839c; }
+.bg-editor input[type=range] { display: block; width: 100%; height: 30px; margin: 0; accent-color: #2563eb; cursor: pointer; }
+.bg-editor .bg-history { display: flex; gap: 8px; margin-top: 11px; }
+.bg-editor .bg-history button { padding: 6px 0; color: #396cb6; font-size: 14px; min-height: 36px; text-align: left; }
+.bg-editor .bg-history button + button { margin-left: auto; text-align: right; }
+.bg-editor select { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #d9e4f2; border-radius: 7px; background: #fff; color: #405775; font-size: 16px; }
+.bg-editor .bg-color-label { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; color: #5c718b; font-size: 14px; }
+.bg-editor input[type=color] { display: block; width: 44px; height: 34px; padding: 3px; border: 1px solid #d9e4f2; border-radius: 6px; background: white; cursor: pointer; }
+.bg-editor .bg-small { margin: 10px 0 0; color: #667b96; font-size: 14px; line-height: 1.7; }
+.bg-editor .bg-export { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.bg-editor .bg-export .button { width: 100%; }
+.bg-editor .bg-export > span { color: #7889a2; font-size: 12px; }
+.bg-editor .bg-job { margin: 18px 0 10px; padding: 13px 15px; border: 1px solid #dce8fb; border-radius: 10px; background: #f5f9ff; }
+.bg-editor .bg-job > div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; color: #426791; font-size: 14px; line-height: 1.6; }
+.bg-editor .bg-job progress { display: block; width: 100%; height: 7px; accent-color: #2563eb; border: 0; border-radius: 8px; overflow: hidden; }
+.bg-editor .bg-job progress::-webkit-progress-bar { background: #e2ebf9; border-radius: 8px; }
+.bg-editor .bg-job progress::-webkit-progress-value { background: #2563eb; border-radius: 8px; }
+.bg-editor .bg-status { margin: 15px 0; color: #4a6a91; font-size: 14px; line-height: 1.7; overflow-wrap: anywhere; }
+.bg-editor .bg-status.bg-error { color: #b04444; }
+.bg-editor .bg-model { display: flex; align-items: center; gap: 20px; justify-content: space-between; margin-top: 19px; padding-top: 18px; border-top: 1px solid #e6ecf4; }
+.bg-editor .bg-model strong { display: block; margin-bottom: 5px; color: #526d90; font-size: 14px; font-weight: 650; }
+.bg-editor .bg-model p { margin: 0; max-width: 590px; color: #667b96; font-size: 14px; line-height: 1.7; }
+.bg-editor .bg-model .button { flex-shrink: 0; min-height: 42px; font-size: 14px; }
+.bg-editor .bg-dragging { border-color: #4f8ef4 !important; box-shadow: inset 0 0 0 2px #7facf4; }
+.bg-editor .bg-upload.bg-dragging { background: #eaf3ff; }
+.bg-editor .bg-sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.bg-editor :focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+.bg-editor fieldset:disabled { color: #7f8ea4; }
+@media (max-width: 760px) {
+  .bg-editor .bg-workspace { grid-template-columns: minmax(0,1fr); gap: 15px; }
+  .bg-editor .bg-controls { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 12px; }
+  .bg-editor .bg-controls > :first-child { grid-column: 1/-1; }
+  .bg-editor .bg-controls > .bg-export { grid-column: 1/-1; }
+  .bg-editor .bg-controls > :first-child .bg-run { min-height: 46px; }
+  .bg-editor .bg-stage { min-height: 280px; padding: 12px; }
+  .bg-editor .bg-stage canvas { max-height: 430px; }
+  .bg-editor .bg-local-badge { display: none; }
+  .bg-editor .bg-model { align-items: stretch; flex-direction: column; gap: 12px; }
+  .bg-editor .bg-model .button { align-self: flex-start; }
+}
+@media (max-width: 440px) {
+  .bg-editor .bg-intro { margin-bottom: 16px; }
+  .bg-editor .bg-lead { font-size: 16px; }
+  .bg-editor .bg-kicker { font-size: 10px; }
+  .bg-editor .bg-upload { padding: 15px; align-items: stretch; flex-direction: column; gap: 13px; }
+  .bg-editor .bg-upload strong { font-size: 15px; }
+  .bg-editor .bg-upload span { font-size: 14px; }
+  .bg-editor .bg-preview-top { padding: 10px; }
+  .bg-editor .bg-preview-top > strong { font-size: 14px; }
+  .bg-editor .bg-segment button { font-size: 14px; padding: 6px 8px; }
+  .bg-editor .bg-stage { min-height: 250px; padding: 9px; }
+  .bg-editor .bg-control-block { padding: 12px; }
+  .bg-editor .bg-controls { grid-template-columns: minmax(0,1fr); }
+  .bg-editor .bg-edit-modes { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .bg-editor .bg-edit-modes button { font-size: 14px; }
+  .bg-editor .bg-history button { font-size: 14px; }
+  .bg-editor .bg-empty strong { font-size: 18px; }
+}

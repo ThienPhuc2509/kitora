@@ -1,0 +1,83 @@
+{
+  "version": "isnet-q8-512-ort-1.22.0-5039225b9a4a",
+  "modelName": "ISNet · tách nền tổng quát",
+  "bytes": 57182338,
+  "runtime": {
+    "version": "1.22.0",
+    "module": "optional-ai/background/ort.wasm.min.mjs",
+    "mjs": "optional-ai/background/ort-wasm-simd-threaded.mjs",
+    "wasm": "optional-ai/background/ort-wasm-simd-threaded.wasm"
+  },
+  "model": {
+    "id": "isnet",
+    "parts": [
+      {
+        "path": "optional-ai/background/isnet-q8.part-00.bin",
+        "bytes": 16777216,
+        "sha256": "1052a8b43f16dfd72d03b6a7fe1aa7c676f805fff2b5c7583754820cc89fbfe7"
+      },
+      {
+        "path": "optional-ai/background/isnet-q8.part-01.bin",
+        "bytes": 16777216,
+        "sha256": "2438907158d9a31c3612488be97c1b35659ac7b1da34302cb3df84f88bb2d72d"
+      },
+      {
+        "path": "optional-ai/background/isnet-q8.part-02.bin",
+        "bytes": 12348537,
+        "sha256": "e0b00164a5bf86d2dfdcc3f0082845d63fe49c2579bc0b434beefe007f4fe51e"
+      }
+    ],
+    "bytes": 45902969,
+    "sha256": "5039225b9a4ac3df55f185d24b7a92d640c86cc4747002d7f23351e394de03a6",
+    "inputName": "input_image",
+    "outputName": "output_image",
+    "width": 512,
+    "height": 512,
+    "normalization": {
+      "scale": 0.00392156862745098,
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        1,
+        1,
+        1
+      ]
+    },
+    "postprocess": "minmax"
+  },
+  "assets": [
+    {
+      "path": "optional-ai/background/ort.wasm.min.mjs",
+      "bytes": 48259,
+      "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+    },
+    {
+      "path": "optional-ai/background/ort-wasm-simd-threaded.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+    },
+    {
+      "path": "optional-ai/background/ort-wasm-simd-threaded.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+    },
+    {
+      "path": "optional-ai/background/isnet-q8.part-00.bin",
+      "bytes": 16777216,
+      "sha256": "1052a8b43f16dfd72d03b6a7fe1aa7c676f805fff2b5c7583754820cc89fbfe7"
+    },
+    {
+      "path": "optional-ai/background/isnet-q8.part-01.bin",
+      "bytes": 16777216,
+      "sha256": "2438907158d9a31c3612488be97c1b35659ac7b1da34302cb3df84f88bb2d72d"
+    },
+    {
+      "path": "optional-ai/background/isnet-q8.part-02.bin",
+      "bytes": 12348537,
+      "sha256": "e0b00164a5bf86d2dfdcc3f0082845d63fe49c2579bc0b434beefe007f4fe51e"
+    }
+  ]
+}

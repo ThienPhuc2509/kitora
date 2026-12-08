@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="Kitora: PDF, OCR tiếng Việt, Excel, ảnh, video, âm thanh và các tiện ích văn phòng. Xử lý file ngay trên thiết bị.">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./expanded.css">
+  <title>Kitora — Công cụ của bạn</title>
+</head>
+<body>
+  <a href="#main" class="skip-link">Đến nội dung chính</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="Kitora — tất cả công cụ"><span class="brand-mark"><i></i><i></i><i></i><i></i></span><span>Kito<span class="brand-kit">ra</span><small>BỘ CÔNG CỤ ĐA NĂNG</small></span></a>
+      <div class="sidebar-caption">KHÔNG GIAN LÀM VIỆC</div>
+      <nav aria-label="Điều hướng chính" class="main-nav">
+        <a href="#home" data-route="home"><span data-icon="grid"></span>Tất cả công cụ<span class="nav-count" data-tool-count></span></a>
+        <a href="#ocr" data-route="ocr"><span data-icon="scan"></span>Scan & OCR</a>
+        <a href="#home/favorites" data-category="favorites"><span data-icon="star"></span>Yêu thích<span class="nav-count" id="favoritesCount">0</span></a>
+        <a href="#home/recent" data-category="recent"><span data-icon="clock"></span>Vừa sử dụng</a>
+      </nav>
+      <div class="sidebar-caption category-caption">BỘ CÔNG CỤ</div>
+      <nav aria-label="Nhóm công cụ" class="main-nav categories" id="categoryNav"></nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon" data-icon="shield"></span><strong>Tài liệu ở lại máy bạn</strong><p>Chọn file, xử lý, tải về.<br>Không tải hồ sơ lên máy chủ.</p><button class="text-button" data-action="privacy">Tìm hiểu cách hoạt động</button></div>
+        <button class="owner" data-action="about"><span class="avatar">K</span><span><strong>Kitora</strong><small>Bộ công cụ thông minh</small></span><span data-icon="settings"></span></button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+    <div class="workspace">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button mobile-menu" aria-label="Mở menu" aria-expanded="false"><span data-icon="menu"></span></button>
+        <div class="breadcrumb"><span>Không gian của Phúc</span><span class="crumb-separator">/</span><strong id="breadcrumbCurrent">Tất cả công cụ</strong></div>
+        <button class="global-search" id="searchButton" aria-label="Tìm công cụ"><span data-icon="search"></span><span>Tìm công cụ...</span><kbd>/</kbd></button>
+        <button class="offline-button" id="offlineButton"><span data-icon="download"></span><span id="offlineLabel">Dùng offline</span></button>
+      </header>
+      <main id="main" tabindex="-1">
+        <section id="ocrView" class="view">
+          <div class="page-heading">
+            <div><div class="eyebrow"><span class="tiny-square"></span> SCAN & OCR TIẾNG VIỆT</div><h1>Từ bản scan,<br class="mobile-break"> thành văn bản.</h1><p>Đọc chữ từ ảnh và PDF. Chỉnh sửa, đối chiếu rồi xuất file ngay tại đây.</p></div>
+            <div class="heading-badge"><span data-icon="shield"></span><span>Xử lý trên thiết bị<small>Riêng tư từ lúc bắt đầu</small></span></div>
+          </div>
+          <div class="workbench">
+            <div class="workbench-top"><div class="step-tabs"><span class="step-tab active"><span data-icon="files"></span>Tài liệu<span id="fileCount" class="count">0</span></span><button class="step-tab" id="resultsTab" disabled><span data-icon="text"></span>Kết quả<span id="resultCount" class="count">0</span></button></div><button class="text-button clear-button" id="clearButton" hidden><span data-icon="trash"></span>Xóa phiên</button></div>
+            <div class="upload-grid">
+              <div class="upload-area">
+                <div class="drop-zone" id="dropZone" aria-label="Khu vực thả ảnh hoặc PDF để nhận dạng chữ">
+                  <div class="document-art" aria-hidden="true"><div class="back-sheet"></div><div class="front-sheet"><span class="sheet-label">Aa</span><span class="sheet-line"></span><span class="sheet-line short"></span><span class="sheet-line"></span><span class="scan-beam"></span></div><span class="art-badge" data-icon="scan"></span><span class="art-spark">+</span></div>
+                  <h2>Thả tài liệu vào đây</h2><p>hoặc chọn file từ thiết bị của bạn</p>
+                  <button class="button primary" id="chooseFilesButton"><span data-icon="upload"></span>Chọn tài liệu</button>
+                  <span class="file-hint">PDF, JPG, PNG, WEBP · Tối đa 30 MB/file</span>
+                </div>
+                <input id="fileInput" type="file" accept="application/pdf,image/png,image/jpeg,image/webp,image/bmp" multiple hidden>
+                <div class="sample-row"><span>Chưa có tài liệu?</span><button class="text-button" id="sampleButton"><span data-icon="sparkles"></span>Thử với tài liệu mẫu</button></div>
+                <div id="fileList" class="file-list" aria-live="polite"></div>
+                <div id="progressPanel" class="progress-panel" hidden><div class="progress-heading"><span id="progressMessage">Đang chuẩn bị...</span><strong id="progressPercent">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><p id="progressDetail">Tài liệu được xử lý trên thiết bị của bạn.</p></div>
+              </div>
+              <aside class="ocr-options" aria-label="Tùy chọn nhận dạng">
+                <h3>Thiết lập nhận dạng</h3>
+                <label class="field-label" for="languageSelect">Ngôn ngữ</label>
+                <select id="languageSelect"><option value="vie+eng">Tiếng Việt + English</option><option value="vie">Tiếng Việt</option><option value="eng">English</option></select>
+                <div class="field-label mode-label">Bộ xử lý</div>
+                <label class="mode-card selected" id="browserModeCard"><input type="radio" name="engine" value="browser" checked><span><strong>Ngay trên trình duyệt</strong><small>Tesseract · không cần cài đặt</small></span><span class="radio-ui"></span></label>
+                <label class="mode-card" id="aiModeCard"><input type="radio" name="engine" value="local"><span><strong>AI trên máy tính</strong><small id="aiStatusText">PaddleOCR-VL · cần cài bộ AI</small></span><span class="radio-ui"></span></label>
+                <button class="text-button ai-learn" data-action="local-ai">Thiết lập AI chuyên sâu<span data-icon="settings"></span></button>
+                <div class="options-divider"></div>
+                <label class="toggle-row"><span><strong>Làm rõ bản scan</strong><small>Tăng tương phản trước khi đọc</small></span><input id="preprocessToggle" type="checkbox" checked><span class="switch"></span></label>
+                <label class="field-label page-label" for="pageRange">Trang cần đọc <span>tùy chọn</span></label><input id="pageRange" placeholder="Tất cả · hoặc 1-3, 5" inputmode="text"><p class="option-hint">Tối đa 20 trang/lần. Số trang áp dụng cho từng PDF.</p>
+                <button class="button primary start-button" id="startButton" disabled><span data-icon="scan"></span>Bắt đầu nhận dạng</button>
+                <button class="button secondary" id="cancelButton" hidden>Dừng nhận dạng</button>
+                <span class="process-footnote"><span data-icon="lock"></span>Không gửi file ra internet</span>
+              </aside>
+            </div>
+          </div>
+          <section class="results-section" id="resultsSection" hidden>
+            <div class="section-heading"><div><div class="eyebrow">KHÔNG GIAN ĐỐI CHIẾU</div><h2>Kết quả của bạn</h2></div><div class="result-actions"><button class="button secondary" id="copyButton"><span data-icon="copy"></span>Sao chép</button><div class="export-control"><select id="exportFormat" aria-label="Định dạng tải về"><option value="docx">Word (.docx)</option><option value="xlsx">Excel (.xlsx)</option><option value="txt">Văn bản (.txt)</option><option value="csv">CSV (.csv)</option><option value="json">JSON (.json)</option></select><button class="button primary" id="exportButton"><span data-icon="download"></span>Tải về</button></div></div></div>
+            <div class="review-card"><div class="review-toolbar"><div class="page-navigator"><button class="icon-button" id="prevPage" aria-label="Trang trước"><span data-icon="chevron-left"></span></button><span id="pageIndicator">Trang 1 / 1</span><button class="icon-button" id="nextPage" aria-label="Trang sau"><span data-icon="chevron-right"></span></button></div><span id="engineBadge" class="engine-badge">Tesseract</span><span id="confidenceBadge" class="confidence-badge"></span></div>
+              <div class="review-grid"><div class="original-panel"><div class="panel-label"><span data-icon="image"></span>Bản gốc<button class="text-button" id="rotateButton" title="Xoay bản xem trước"><span data-icon="rotate"></span>Xoay</button></div><div class="preview-stage" id="previewStage"><div class="preview-image-wrap" id="previewImageWrap"><img id="previewImage" alt="Bản gốc để đối chiếu kết quả OCR"><div id="wordHighlights" class="word-highlights"></div></div></div></div><div class="text-panel"><div class="panel-label"><span data-icon="edit"></span>Văn bản có thể chỉnh sửa<span id="editStatus">Tự lưu trong phiên</span></div><textarea id="resultText" spellcheck="false" aria-label="Kết quả OCR, có thể chỉnh sửa"></textarea></div></div>
+              <div class="review-footer"><span data-icon="info"></span><p id="reviewHint">Kiểm tra tên riêng và số liệu trước khi sử dụng. Xuất Excel theo dòng; dùng dấu Tab để chia cột.</p><span id="textStats"></span></div>
+            </div>
+            <div id="uncertainPanel" class="uncertain-panel" hidden><strong><span data-icon="alert"></span>Từ cần kiểm tra</strong><div id="uncertainWords"></div><p>Độ tin cậy do bộ OCR ước tính; không phải cam kết độ chính xác.</p></div>
+            <button class="button secondary" id="aiReviewButton" hidden><span data-icon="sparkles"></span>Nhờ Qwen đối chiếu trang này</button><div id="aiReviewPanel" class="ai-review-panel" hidden></div>
+          </section>
+          <div class="benefit-row"><div><span class="benefit-icon blue" data-icon="languages"></span><div><strong>Hiểu chữ tiếng Việt</strong><p>Giữ dấu, giữ nội dung để bạn kiểm tra.</p></div></div><div><span class="benefit-icon violet" data-icon="columns"></span><div><strong>Đối chiếu ngay bên cạnh</strong><p>Bản scan và văn bản trên một màn hình.</p></div></div><div><span class="benefit-icon green" data-icon="download"></span><div><strong>Đưa vào công việc</strong><p>Xuất Word, Excel, TXT, CSV và JSON.</p></div></div></div>
+          <div class="companion-banner"><div class="companion-symbol" data-icon="sparkles"></div><div><strong>Cần đọc bảng biểu phức tạp?</strong><p>Dùng PaddleOCR-VL trên máy tính, thêm Qwen để hỗ trợ đối chiếu.</p></div><button class="button secondary" data-action="local-ai">Khám phá bộ AI</button></div>
+        </section>
+        <section id="homeView" class="view" hidden>
+          <div class="hub-heading"><div><div class="eyebrow"><span class="tiny-square"></span> KHÔNG GIAN CÔNG CỤ TRỰC TUYẾN</div><h1>Việc gì cũng có<br><span>công cụ của bạn.</span></h1><p>Từ bản scan, bảng Excel đến một đoạn video.<br>Chọn file và làm việc ngay trên thiết bị.</p></div><span class="hub-edition"><i></i> KITORA 2.3</span></div>
+          <div class="hub-stats"><span><strong data-tool-count></strong> công cụ</span><span><strong data-category-count></strong> nhóm tiện ích</span><span><span data-icon="shield"></span>File ở lại máy bạn</span><span><span data-icon="wifi"></span>Sẵn sàng cho offline</span></div>
+          <div class="smart-drop" id="smartDrop"><div class="smart-drop-art" aria-hidden="true"><span data-icon="files"></span></div><div><h2>Thả file vào. Chọn việc cần làm.</h2><p>PDF, ảnh, Excel, video, âm thanh…<br>Kitora sẽ gợi ý công cụ phù hợp.</p></div><button class="button primary" id="smartChoose"><span data-icon="upload"></span>Chọn file bất kỳ</button><input type="file" id="smartFileInput" multiple hidden></div>
+          <p class="smart-note"><span data-icon="lock"></span>Không tải file lên máy chủ. Không cần gửi tài liệu cho dịch vụ bên ngoài.</p>
+          <section class="smart-result" id="smartResult" hidden aria-live="polite"><div class="smart-result-top"><h3 id="smartSummary"></h3><button id="clearSmartFiles" class="icon-button" aria-label="Bỏ file đã chọn"><span data-icon="close"></span></button></div><div id="smartFiles" class="smart-files"></div><div id="smartSuggestions" class="smart-suggestions"></div><p id="smartHint" class="pk-note" style="margin-top:14px"></p></section>
+          <div class="section-kicker">BẮT ĐẦU NHANH</div><div class="popular-tools" id="popularTools"></div>
+          <div class="catalog-search"><span data-icon="search"></span><input id="toolSearch" type="search" placeholder="Bạn muốn làm gì? Thử xóa nền, ghép PDF, Excel…" aria-label="Tìm công cụ" autocomplete="off"><kbd>/</kbd></div>
+          <div class="filter-chips" id="filterChips" aria-label="Lọc nhóm công cụ"></div>
+          <div class="catalog-heading"><div><h2 id="catalogHeading">Tất cả công cụ</h2><p id="searchResults" aria-live="polite"></p></div><button class="text-button" id="catalogReset">Xóa bộ lọc</button></div>
+          <div id="toolGrid" class="tool-grid"></div><div class="empty-search" id="emptySearch" hidden></div>
+          <div class="show-more-wrap"><button class="button secondary" id="showMoreTools" hidden>Xem thêm công cụ</button></div>
+          <div class="hub-bottom-note"><span data-icon="info"></span><span>Muốn làm việc khi mất mạng? Chọn “Dùng offline” để lưu gói cơ bản. Bộ Xóa nền AI được lưu riêng khi bạn sử dụng.</span></div>
+        </section>
+        <footer class="page-footer"><span><strong>Kitora</strong> · Được tạo cho công việc của bạn.</span><div><button class="text-button" data-action="privacy">Quyền riêng tư</button><button class="text-button" data-action="help">Hướng dẫn</button><span>Phiên bản 2.3</span></div></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle"><div class="modal-header"><div><span id="modalEyebrow" class="eyebrow">KITORA</span><h2 id="modalTitle"></h2></div><button id="closeModal" class="icon-button" aria-label="Đóng hộp thoại"><span data-icon="close"></span></button></div><div id="modalBody"></div></dialog>
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
