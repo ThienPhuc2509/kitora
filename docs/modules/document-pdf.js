@@ -1,4 +1,5 @@
 import {createToolUI,esc,baseName,bytesLabel,numberIn,selectedPages,assertSize,canvas,canvasBlob,decodeImage,makeZip} from './document-common.js';
+import {attachPdfInlineReview} from './pdf-inline-review.js';
 
 const defs=[
  ['rotate','Xoay trang PDF','Xoay các trang được chọn theo góc 90°, 180° hoặc 270°.','rotate'],
@@ -112,7 +113,8 @@ export async function mountPdfTool(id,host,context,initialFiles=[]){
  if(['resize-pages','margins','nup'].includes(op))note='Dàn lại nội dung trang theo khổ mới. Liên kết, trường biểu mẫu và chú thích tương tác không được giữ; hãy làm phẳng biểu mẫu trước nếu cần.';
  if(op==='word'||op==='text')note='Trích lớp chữ có sẵn, tối đa 100 trang. PDF scan cần dùng Scan & OCR. Word xuất bản chữ, không giữ nguyên thiết kế trang.';
  if(op==='booklet')note='Dàn theo thứ tự tờ trước/sau để gấp giữa. Có thêm ô trắng nếu số trang không chia hết cho 4; thử in vài trang trước khi in cả tập.';
- const api=createToolUI(host,context,{description:definition.description,accept:op==='images-to-pdf'?'image/png,image/jpeg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp':'application/pdf,.pdf',multiple:op==='images-to-pdf'||op==='interleave',fields:fieldsFor(op),initialFiles,note,runLabel:['metadata','text'].includes(op)?'Đọc tài liệu':'Tạo kết quả',extra:op==='signature'?'<div style="margin-top:18px"><label class="pk-field">Vẽ chữ ký của bạn</label><canvas class="docs-signature" data-signature width="900" height="260" aria-label="Khung vẽ chữ ký"></canvas><button type="button" class="button secondary" data-clear-sign style="margin-top:8px">Xóa nét ký</button></div>':'',onRun:async(files,options,ui)=>{
+ const review=op==='images-to-pdf'?null:attachPdfInlineReview(host,context,op);
+ const api=createToolUI(host,context,{description:definition.description,accept:op==='images-to-pdf'?'image/png,image/jpeg,image/webp,image/bmp,.png,.jpg,.jpeg,.webp,.bmp':'application/pdf,.pdf',multiple:op==='images-to-pdf'||op==='interleave',fields:fieldsFor(op),initialFiles,onFiles:async(files)=>{if(review)await review.refresh(files);},note,runLabel:['metadata','text'].includes(op)?'Đọc tài liệu':'Tạo kết quả',extra:op==='signature'?'<div style="margin-top:18px"><label class="pk-field">Vẽ chữ ký của bạn</label><canvas class="docs-signature" data-signature width="900" height="260" aria-label="Khung vẽ chữ ký"></canvas><button type="button" class="button secondary" data-clear-sign style="margin-top:8px">Xóa nét ký</button></div>':'',onRun:async(files,options,ui)=>{
    const lib=await context.getPdfLib();
    if(op==='images-to-pdf'){
     const doc=await lib.PDFDocument.create(),margin=numberIn(options.margin,0,40,'Lề')*MM;
@@ -150,5 +152,5 @@ export async function mountPdfTool(id,host,context,initialFiles=[]){
    const doc=await applyPdfOperation(op,src,options,lib);return pdfResult(doc,files[0],op);
  }});
  if(op==='signature')getSignature=signatureArea(api);
- return api.cleanup;
+ return ()=>{review?.cleanup();api.cleanup();};
 }
