@@ -29,6 +29,10 @@ jobs:
           test -f docs/app.js && test -f docs/manifest.webmanifest
           test -f docs/modules/background-engine.js
           test -f docs/vendor/tessdata/vie.traineddata
+      - name: Validate JavaScript syntax
+        run: |
+          node --check docs/modules/pdf-review.js
+          node --check docs/modules/documents.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site
