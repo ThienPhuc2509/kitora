@@ -37,6 +37,9 @@ jobs:
           node --check docs/modules/document-pdf.js
           node --check docs/app.js
           node --check docs/sw.js
+          node --check docs/modules/data-tables.js
+          node --check docs/modules/data-core.js
+          node --check docs/modules/data-transform.js
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site
