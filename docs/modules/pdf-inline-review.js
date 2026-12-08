@@ -1,9 +1,9 @@
 
 const STYLE='[data-pdf-preview]{border:1px solid #dce4f0;border-radius:12px;background:#f7faff;padding:13px;margin:16px 0;color:#263b54}[data-pdf-preview] .pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:8px;max-height:350px;overflow:auto;margin:12px 0}[data-pdf-preview] .pv-card{background:white;border:2px solid #d9e4f0;border-radius:9px;padding:6px;text-align:center;color:#30445e;cursor:pointer}[data-pdf-preview] .pv-card.selected{border-color:#3177c5;background:#e5f2ff}[data-pdf-preview] .pv-card.deleted{border-color:#db5959;background:#fff0f0}[data-pdf-preview] .pv-card img{width:100%;height:112px;object-fit:contain;display:block}[data-pdf-preview] .pv-card small{display:block;font-size:11px;overflow-wrap:anywhere}[data-pdf-preview] .pv-card strong{font-size:12px}[data-pdf-preview] .pv-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}[data-pdf-preview] .pv-bar button,[data-pdf-preview] .pv-arrows button{background:white;border:1px solid #bed1e7;border-radius:7px;padding:7px 10px;color:#245583;cursor:pointer}[data-pdf-preview] .pv-arrows{display:flex;justify-content:center;gap:5px;margin-top:4px}[data-pdf-preview] .pv-large{display:flex;align-items:center;justify-content:center;min-height:200px;max-height:400px;background:#eff3f9;border:1px solid #dbe5ef;border-radius:8px;overflow:auto}[data-pdf-preview] .pv-large img{max-width:100%;max-height:380px;object-fit:contain;box-shadow:0 3px 13px #0002}[data-pdf-preview] .pv-hint{font-size:12px;color:#657994;line-height:1.6;margin:8px 0}@media(max-width:550px){[data-pdf-preview] .pv-grid{grid-template-columns:repeat(3,minmax(0,1fr))}[data-pdf-preview] .pv-card img{height:82px}}';
-const rangeModes=new Set(['remove','rotate','reorder','crop','duplicate','watermark','page-numbers','to-images','split-files','text','word','signature']);
-const allModes=new Set(['rotate','reorder','crop','duplicate','watermark','page-numbers','to-images','split-files','text','word']);
+const rangeModes=new Set(['split','remove','rotate','reorder','crop','duplicate','watermark','page-numbers','to-images','split-files','text','word','signature']);
+const allModes=new Set(['split','rotate','reorder','crop','duplicate','watermark','page-numbers','to-images','split-files','text','word']);
 export function attachPdfInlineReview(host,context,op){
- const anchor=host.querySelector('[data-list]');if(!anchor)return {refresh:async()=>{},cleanup:()=>{}};
+ const anchor=host.querySelector('[data-list]')||host.querySelector('#pdfFilesList');if(!anchor)return {refresh:async()=>{},cleanup:()=>{}};
  const root=document.createElement('section');root.dataset.pdfPreview='';root.hidden=true;
  root.innerHTML='<style>'+STYLE+'</style><div class="pv-bar"><strong>👁 Xem trước trang PDF</strong><span data-count class="pv-hint"></span><button data-all type="button">Chọn tất cả</button><button data-none type="button">Bỏ chọn</button></div><p class="pv-hint" data-hint></p><div class="pv-grid" data-grid></div><div class="pv-large" data-large>Chọn trang để xem chi tiết</div><p class="pv-hint" data-message></p>';
  anchor.after(root);
@@ -18,11 +18,11 @@ export function attachPdfInlineReview(host,context,op){
    if(!closed)cache.set(key,data);return data;
  }
  function sync(){
-   const input=host.querySelector(op==='signature'?'[data-key=page]':'[data-key=pages]');
+   const input=host.querySelector(op==='signature'?'[data-key=page]':op==='split'?'#splitRange':'[data-key=pages]');
    if(!input)return;
    if(op==='reorder')input.value=pages.map(p=>p.index).join(', ');
    else if(op==='signature')input.value=String(pages[focus]?.index||1);
-   else input.value=[...selected].sort((a,b)=>a-b).map(i=>i+1).join(', ');
+   else input.value=selected.size?[...selected].sort((a,b)=>a-b).map(i=>i+1).join(', '):(op==='remove'?'':'0');
    input.dispatchEvent(new Event('input',{bubbles:true}));
  }
  async function large(token){
