@@ -63,7 +63,7 @@ export function createCatalog(baseTools,context) {
   $('smartResult').hidden=!staged.length;if(!staged.length)return;
   $('smartFiles').innerHTML=staged.map(file=>`<div class="smart-file">${icon(fileKinds(file)[0]==='image'?'image':fileKinds(file)[0]==='video'?'film':fileKinds(file)[0]==='audio'?'music':'file')}<span><strong>${esc(file.name)}</strong><small>${kindLabels[fileKinds(file)[0]]} · ${bytes(file.size)}</small></span></div>`).join('');
   const allMatches=tools.filter(tool=>staged.some(file=>accepts(tool,file)));
-  const priority=['ocr','merge','data-view','data-compare','img-remove-background','compress-image','media-video-trim','media-video-audio','media-audio-trim','qr-read','img-svg-png','doc-text','json'];
+  const priority=['ocr','doc-review','merge','data-view','data-compare','img-remove-background','compress-image','media-video-trim','media-video-audio','media-audio-trim','qr-read','img-svg-png','doc-text','json'];
   allMatches.sort((a,b)=>(priority.includes(a.id)?priority.indexOf(a.id):999)-(priority.includes(b.id)?priority.indexOf(b.id):999));
   $('smartSuggestions').innerHTML=allMatches.slice(0,10).map(tool=>`<button class="suggestion-button" data-staged-tool="${tool.id}">${icon(tool.icon)}${esc(tool.title)}${icon('arrow-right')}</button>`).join('');
   $('smartSummary').textContent=allMatches.length?`Bạn muốn làm gì với ${staged.length===1?'file này':staged.length+' file này'}?`:'Chưa có công cụ đọc trực tiếp định dạng này. Bạn vẫn có thể tìm công cụ theo tác vụ ở dưới.';
